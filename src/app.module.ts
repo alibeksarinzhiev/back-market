@@ -5,11 +5,25 @@ import { ProductsController } from './products/products.controller';
 import { ProductsService } from './products/products.service';
 import { ProductsModule } from './products/products.module';
 import { LoggerMiddleware } from './middleware';
+import { UsersModule } from './users/users.module';
+import { AuthController } from './auth/auth.controller';
+import { PassportModule } from '@nestjs/passport';
+import { JwtModule } from '@nestjs/jwt';
+import { JwtStrategy } from './auth/jwt.strategy';
+import { AuthService } from './auth/auth.service';
 
 @Module({
-  imports: [ProductsModule],
-  controllers: [AppController, ProductsController],
-  providers: [AppService, ProductsService],
+  imports: [
+    ProductsModule,
+    UsersModule,
+    PassportModule,
+    JwtModule.register({
+      secret: 'SECRET_KEY',
+      signOptions: { expiresIn: '500s' },
+    }),
+  ],
+  controllers: [AppController, ProductsController, AuthController],
+  providers: [AppService, ProductsService, JwtStrategy, AuthService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
