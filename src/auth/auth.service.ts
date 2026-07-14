@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { IUser } from 'src/users/users.interface';
 import { UsersService } from 'src/users/users.service';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -10,16 +10,20 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  validateUser(login: string, password: string) {
+  async validateUser(login: string, password: string) {
     const user = this.usersService.findByLogin(login);
 
-    if (user && user.password === password) {
-      return {
-        id: user.id,
-        login: user.login,
-      };
+    if (user) {
+      const isMatch = await bcrypt.compare(password, user.password);
+
+      if (isMatch) {
+        return {
+          id: user.id,
+          login: user.login,
+        };
+      }
+      return null;
     }
-    return null;
   }
 
   login(user: any) {
@@ -27,5 +31,12 @@ export class AuthService {
     return {
       access_token: this.jwtService.sign(payload),
     };
+  }
+
+  async register(login: string, password: string) {
+    // вызывает функцию create из usersService
+    const user = await this.usersService.create(login, password);
+    // мы получили нового юзера и сразу же его залогинили
+    return this.login({ id: user.id, login: user.login });
   }
 }
