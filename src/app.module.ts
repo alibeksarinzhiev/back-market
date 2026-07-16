@@ -11,6 +11,7 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './auth/jwt.strategy';
 import { AuthService } from './auth/auth.service';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { AuthService } from './auth/auth.service';
       secret: 'SECRET_KEY',
       signOptions: { expiresIn: '500s' },
     }),
+    CartModule,
   ],
   controllers: [AppController, ProductsController, AuthController],
   providers: [AppService, ProductsService, JwtStrategy, AuthService],
