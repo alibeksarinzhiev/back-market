@@ -12,6 +12,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './auth/jwt.strategy';
 import { AuthService } from './auth/auth.service';
 import { CartModule } from './cart/cart.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { CartModule } from './cart/cart.module';
       signOptions: { expiresIn: '500s' },
     }),
     CartModule,
+    ChatModule,
   ],
   controllers: [AppController, ProductsController, AuthController],
   providers: [AppService, ProductsService, JwtStrategy, AuthService],
