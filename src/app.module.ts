@@ -13,6 +13,7 @@ import { JwtStrategy } from './auth/jwt.strategy';
 import { AuthService } from './auth/auth.service';
 import { CartModule } from './cart/cart.module';
 import { ChatModule } from './chat/chat.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { ChatModule } from './chat/chat.module';
     }),
     CartModule,
     ChatModule,
+    PrismaModule,
   ],
   controllers: [AppController, ProductsController, AuthController],
   providers: [AppService, ProductsService, JwtStrategy, AuthService],

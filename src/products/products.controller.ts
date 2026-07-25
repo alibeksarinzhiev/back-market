@@ -17,7 +17,7 @@ export class ProductsController {
     return this.productsService.getOne(id);
   }
 
-  @UseGuards(JwtAuthGuard)
+  // @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Создать новый продукт' })
   @ApiResponse({ status: 200, description: 'Продукт успешно создан' })
   @ApiResponse({ status: 400, description: 'Продукт не создан' })
