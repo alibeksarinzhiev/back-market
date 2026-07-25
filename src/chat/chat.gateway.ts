@@ -100,3 +100,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     client.broadcast.emit('userTyping', username);
   }
 }
+
+// emit - отправляет сообщение
+// logger.log - в консоли выводит сообщение

@@ -2,6 +2,7 @@ import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './create-product.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 
 @Controller('products')
 export class ProductsController {
@@ -17,6 +18,9 @@ export class ProductsController {
   }
 
   @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Создать новый продукт' })
+  @ApiResponse({ status: 200, description: 'Продукт успешно создан' })
+  @ApiResponse({ status: 400, description: 'Продукт не создан' })
   @Post()
   create(@Body() dto: CreateProductDto) {
     return this.productsService.create(dto);
