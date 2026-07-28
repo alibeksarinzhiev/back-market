@@ -14,6 +14,7 @@ import { AuthService } from './auth/auth.service';
 import { CartModule } from './cart/cart.module';
 import { ChatModule } from './chat/chat.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { FilesModule } from './files/files.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { PrismaModule } from './prisma/prisma.module';
     CartModule,
     ChatModule,
     PrismaModule,
+    FilesModule,
   ],
   controllers: [AppController, ProductsController, AuthController],
   providers: [AppService, ProductsService, JwtStrategy, AuthService],
