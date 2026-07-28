@@ -2,7 +2,9 @@ import {
   Body,
   Controller,
   Get,
+  MaxFileSizeValidator,
   Param,
+  ParseFilePipe,
   Post,
   UploadedFile,
   UseGuards,
@@ -13,6 +15,7 @@ import { CreateProductDto } from './create-product.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { multerConfig } from 'src/files/multer.config';
 
 @Controller('products')
 export class ProductsController {
@@ -32,7 +35,16 @@ export class ProductsController {
   @ApiResponse({ status: 200, description: 'Продукт успешно создан' })
   @ApiResponse({ status: 400, description: 'Продукт не создан' })
   @Post()
-  create(@Body() dto: CreateProductDto) {
-    return this.productsService.create(dto);
+  @UseInterceptors(FileInterceptor('image', multerConfig))
+  create(
+    @Body() dto: CreateProductDto,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 })],
+      }),
+    )
+    file: Express.Multer.File,
+  ) {
+    return this.productsService.create(dto, file);
   }
 }

@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import { IsNumber, IsPositive, IsString, MinLength } from 'class-validator';
 
 export class CreateProductDto {
@@ -22,6 +23,7 @@ export class CreateProductDto {
     example: 500,
     description: 'Цена продукта',
   })
+  @Type(() => Number)
   @IsNumber()
   @IsPositive()
   price: number;
@@ -30,18 +32,22 @@ export class CreateProductDto {
     example: 20,
     description: 'Высота продукта',
   })
+  @Type(() => Number)
   @IsNumber()
   @IsPositive()
   heightChair: number;
 
+  @Type(() => Number)
   @IsNumber()
   @IsPositive()
   heightSeat: number;
 
+  @Type(() => Number)
   @IsNumber()
   @IsPositive()
   heightBack: number;
 
+  @Type(() => Number)
   @IsNumber()
   @IsPositive()
   seatWidth: number;

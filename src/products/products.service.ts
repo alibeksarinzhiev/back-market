@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './create-product.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { IProduct } from './product.interface';
 
 @Injectable()
 export class ProductsService {
@@ -19,7 +20,12 @@ export class ProductsService {
     return oneproduct;
   }
 
-  create(dto: CreateProductDto) {
-    return this.prisma.product.create({ data: dto });
+  create(dto: CreateProductDto, file: Express.Multer.File) {
+    const product: IProduct = {
+      ...dto,
+      fileName: file.path,
+    };
+
+    return this.prisma.product.create({ data: product });
   }
 }

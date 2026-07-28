@@ -24,6 +24,7 @@ model Product {
   heightBack  Float
   seatWidth   Float
   color       String
+  fileName    String   @default("")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
